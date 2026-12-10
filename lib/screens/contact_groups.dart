@@ -2,6 +2,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../data/contact_group.dart';
 import '../main.dart';
+import 'contacts.dart';
 
 class ContactGroupsPage extends StatelessWidget {
   const ContactGroupsPage({super.key});
@@ -9,10 +10,32 @@ class ContactGroupsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _ContactGroupsView(
-      selectedListId: 0,
-      onListSelected: (list) {
-        debugPrint(list.toString());
-      },
+      onListSelected: (list) => Navigator.of(context).push(
+        CupertinoPageRoute(
+          title: list.title,
+          builder: (context) => ContactListsPage(listId: list.id),
+        ),
+      ),
+    );
+  }
+}
+
+/// A sidebar component for selecting contact groups on large screens.
+class ContactGroupsSidebar extends StatelessWidget {
+  const ContactGroupsSidebar({
+    super.key,
+    required this.selectedListId,
+    required this.onListSelected,
+  });
+
+  final int selectedListId;
+  final void Function(int) onListSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return _ContactGroupsView(
+      selectedListId: selectedListId,
+      onListSelected: (list) => onListSelected(list.id),
     );
   }
 }
@@ -43,6 +66,9 @@ class _ContactGroupsView extends StatelessWidget {
                     for (final ContactGroup contactList in contactLists)
                       CupertinoListTile(
                         title: Text(contactList.label),
+                        backgroundColor: selectedListId == contactList.id
+                            ? CupertinoColors.systemFill
+                            : null,
                         onTap: () => onListSelected(contactList),
                       ),
                   ],

@@ -15,10 +15,25 @@ class ContactListsPage extends StatelessWidget {
   }
 }
 
-class _ContactListView extends StatelessWidget {
-  const _ContactListView({required this.listId});
+class ContactListDetail extends StatelessWidget {
+  const ContactListDetail({super.key, required this.listId});
 
   final int listId;
+
+  @override
+  Widget build(BuildContext context) {
+    return _ContactListView(listId: listId, automaticallyImplyLeading: false);
+  }
+}
+
+class _ContactListView extends StatelessWidget {
+  const _ContactListView({
+    required this.listId,
+    this.automaticallyImplyLeading = true,
+  });
+
+  final int listId;
+  final bool automaticallyImplyLeading;
 
   String _formatFullName(Contact contact) {
     final parts = <String>[
@@ -45,6 +60,7 @@ class _ContactListView extends StatelessWidget {
             slivers: [
               CupertinoSliverNavigationBar(
                 largeTitle: Text(contactList.title),
+                automaticallyImplyLeading: automaticallyImplyLeading,
               ),
               if (groupedContacts.isEmpty)
                 const SliverFillRemaining(

@@ -30,7 +30,7 @@ class _AdaptiveLayoutState extends State<AdaptiveLayout> {
         if (isLargeScreen) {
           return _buildLargeScreenLayout();
         } else {
-          return ContactListsPage(listId: 0);
+          return const ContactGroupsPage();
         }
       },
     );
@@ -42,20 +42,15 @@ class _AdaptiveLayoutState extends State<AdaptiveLayout> {
       child: SafeArea(
         child: Row(
           children: [
-            const SizedBox(
+            SizedBox(
               width: 320,
-              child: Text(
-                'Sidebar placeholder',
-                style: TextStyle(color: CupertinoColors.black),
+              child: ContactGroupsSidebar(
+                selectedListId: selectedListId,
+                onListSelected: _onContactListSelected,
               ),
             ),
             Container(width: 1, color: CupertinoColors.separator),
-            const Expanded(
-              child: Text(
-                'Details placeholder',
-                style: TextStyle(color: CupertinoColors.black),
-              ),
-            ),
+            Expanded(child: ContactListDetail(listId: selectedListId)),
           ],
         ),
       ),
